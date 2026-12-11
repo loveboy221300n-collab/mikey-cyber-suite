@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIKEY CYBER SUITE V3.0</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+min-height:100vh;
+font-family:monospace;
+color:#b9faff;
+background:
+radial-gradient(at top left,#07545b,transparent 55%),
+radial-gradient(at bottom right,#482078,transparent 55%),
+#08141e;
+}
+.container{
+max-width:480px;
+margin:auto;
+padding:22px 15px;
+}
+.panel{
+background:#091c27e8;
+border:1px solid #28c7db;
+border-radius:15px;
+padding:24px 16px;
+box-shadow:0 0 25px #00e5ff44;
+}
+h1{
+text-align:center;
+font-size:30px;
+letter-spacing:4px;
+color:white;
+text-shadow:0 0 15px cyan;
+}
+.sub{
+text-align:center;
+letter-spacing:3px;
+color:#56e7f2;
+font-size:12px;
+line-height:1.8;
+}
+.version{
+text-align:center;
+color:#c18bff;
+letter-spacing:3px;
+}
+.status{
+text-align:center;
+color:#70f9c5;
+margin:25px 0;
+font-size:12px;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+button{
+font-family:inherit;
+font-weight:bold;
+color:#aefaff;
+background:linear-gradient(135deg,#123341,#242044);
+border:1px solid #36a9b8;
+border-radius:9px;
+padding:18px 8px;
+cursor:pointer;
+box-shadow:0 0 12px #00dfff22;
+}
+button:nth-child(even){
+border-color:#a16aff;
+color:#dfc2ff;
+}
+button:active{
+transform:scale(.96);
+}
+.symbol{
+display:block;
+font-size:28px;
+margin-bottom:10px;
+}
+.footer{
+text-align:center;
+border-top:1px solid #287582;
+padding-top:20px;
+margin-top:30px;
+color:#4defff;
+letter-spacing:2px;
+text-shadow:0 0 10px cyan;
+}
+.small{
+font-size:10px;
+color:#a99bd6;
+margin-top:12px;
+}
+.ring{
+width:170px;
+height:170px;
+margin:35px auto;
+position:relative;
+display:grid;
+place-items:center;
+}
+.ring:before{
+content:"";
+position:absolute;
+inset:0;
+border:3px solid transparent;
+border-top-color:cyan;
+border-bottom-color:#b04aff;
+border-radius:50%;
+animation:spin 2s linear infinite;
+box-shadow:0 0 20px #00ffff33;
+}
+.ring:after{
+content:"";
+position:absolute;
+inset:20px;
+border:2px dashed #487e9e;
+border-radius:50%;
+animation:spin 7s linear infinite reverse;
+}
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+#percent{
+font-size:35px;
+font-weight:bold;
+color:white;
+text-shadow:0 0 15px cyan;
+}
+.track{
+height:20px;
+border:1px solid cyan;
+border-radius:30px;
+padding:3px;
+margin:20px 0;
+box-shadow:0 0 12px #00ffff55;
+}
+#bar{
+height:100%;
+width:0%;
+border-radius:30px;
+background:linear-gradient(90deg,cyan,#276aff,#a53dff);
+transition:width .2s;
+}
+input{
+width:100%;
+background:#08141e;
+color:white;
+border:1px solid #36a9b8;
+border-radius:8px;
+padding:15px;
+margin:15px 0;
+font-size:16px;
+}
+.full{
+width:100%;
+margin-top:12px;
+}
+#result{
+text-align:center;
+line-height:1.8;
+color:#b9faff;
+margin:20px 0;
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="panel">
+
+<div class="sub">◈ ADVANCED SECURITY SYSTEM ◈</div>
+<h1>MIKEY TOOL</h1>
+<div class="version">CYBER SUITE V3.0</div>
+
+<section id="home">
+<div class="status">● INTERFACE ONLINE • DEMO</div>
+
+<div class="grid">
+
+<button onclick="openTool('URL SCANNER')">
+<span class="symbol">🛡️</span>URL SCANNER
+</button>
+
+<button onclick="openTool('FILE SAFETY')">
+<span class="symbol">📁</span>FILE SAFETY
+</button>
+
+<button onclick="openTool('DOMAIN INFO')">
+<span class="symbol">🌐</span>DOMAIN INFO
+</button>
+
+<button onclick="openTool('IP INFO')">
+<span class="symbol">📡</span>IP INFO
+</button>
+
+<button onclick="openTool('NUMBER INFO')">
+<span class="symbol">📱</span>NUMBER INFO
+</button>
+
+<button onclick="openTool('QR SCANNER')">
+<span class="symbol">🔳</span>QR SCANNER
+</button>
+
+<button onclick="openTool('MY PROFILE')">
+<span class="symbol">👤</span>MY PROFILE
+</button>
+
+<button onclick="openTool('ADMIN PANEL')">
+<span class="symbol">⚙️</span>ADMIN PANEL
+</button>
+
+</div>
+</section>
+
+<section id="tool" hidden>
+
+<h2 id="toolName" class="sub"></h2>
+
+<div class="sub" id="message">
+MODULE PREVIEW
+</div>
+
+<button id="start" class="full" onclick="startScan()">
+⚡ PREVIEW ANIMATION
+</button>
+
+<div id="loading" hidden>
+
+<div class="ring">
+<span id="percent">00%</span>
+</div>
+
+<div class="sub">ACTIVE PROCESS • DEMO</div>
+
+<div class="track">
+<div id="bar"></div>
+</div>
+
+<div id="progress" class="sub">
+PROCESSING 0%
+</div>
+
+</div>
+
+<div id="result"></div>
+
+<button class="full" onclick="goHome()">
+⬅ MAIN MENU
+</button>
+
+</section>
+
+<div class="footer">
+⚡ DEVELOPED BY MIKEY ⚡
+<div class="small">
+SECURE • SMART • POWERFUL
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+let timer;
+
+function el(id){
+return document.getElementById(id);
+}
+
+function openTool(name){
+clearInterval(timer);
+el('home').hidden=true;
+el('tool').hidden=false;
+el('toolName').textContent=name;
+el('loading').hidden=true;
+el('start').hidden=false;
+el('message').textContent='MODULE PREVIEW';
+el('result').textContent=
+'API connection pending.';
+}
+
+function startScan(){
+clearInterval(timer);
+el('start').hidden=true;
+el('loading').hidden=false;
+el('message').textContent=
+'PREVIEW PROCESSING';
+el('result').textContent='';
+
+let p=0;
+
+function update(){
+el('percent').textContent=p+'%';
+el('bar').style.width=p+'%';
+el('progress').textContent=
+'PROCESSING '+p+'%';
+}
+
+update();
+
+timer=setInterval(function(){
+p=Math.min(100,p+2);
+update();
+
+if(p===100){
+clearInterval(timer);
+el('message').textContent=
+'PREVIEW COMPLETE';
+el('result').textContent=
+'Animation complete. No live scan performed. Secure backend connection pending.';
+el('start').hidden=false;
+}
+},80);
+}
+
+function goHome(){
+clearInterval(timer);
+el('tool').hidden=true;
+el('home').hidden=false;
+}
+</script>
+</body>
+</html>
