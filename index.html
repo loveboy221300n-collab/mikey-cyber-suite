@@ -1,6 +1,348 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MIKEY CYBER SUITE V4.0</title><style>
-*{box-sizing:border-box}body{margin:0;background:#030c12;color:#b9faff;font-family:monospace;min-height:100vh}#matrix{position:fixed;inset:0;width:100%;height:100%;opacity:.28;pointer-events:none}body:before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent 0 39px,#00ffc512 40px),repeating-linear-gradient(90deg,transparent 0 39px,#00ffc512 40px);pointer-events:none}.container{position:relative;max-width:500px;margin:auto;padding:14px}.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#041b22e8,#100d29d9);border:1px solid #00ffab;border-radius:16px;padding:18px 14px;box-shadow:0 0 25px #00ffab33}.panel:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent,#00ffab15,transparent);height:80px;animation:sweep 7s linear infinite}@keyframes sweep{from{top:-80px}to{top:100%}}h1{text-align:center;font-size:clamp(24px,7vw,36px);letter-spacing:4px;color:white;text-shadow:0 0 18px #00ffab;margin:14px 0}.sub,.version,.status{text-align:center;letter-spacing:2px;font-size:12px;line-height:1.8}.sub{color:#62f9df}.version{color:#bd8aff}.status{color:#00ff9d;margin:18px 0}.dot{display:inline-block;width:8px;height:8px;background:#00ff9d;border-radius:50%;box-shadow:0 0 12px #00ff9d;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.35}}.radar{width:100px;height:100px;margin:18px auto;border:1px solid #00ffab88;border-radius:50%;position:relative;overflow:hidden;background:repeating-radial-gradient(circle,transparent 0 15px,#00ffab55 16px 17px),linear-gradient(90deg,transparent 49%,#00ffab55 50%,transparent 51%),linear-gradient(0deg,transparent 49%,#00ffab55 50%,transparent 51%)}.radar:after{content:'';position:absolute;inset:0;background:conic-gradient(transparent 65%,#00ffab88);animation:spin 3s linear infinite}.telemetry{display:flex;justify-content:space-between;border-block:1px solid #00ffab44;padding:9px 0;font-size:10px;color:#74ffce;margin-bottom:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{position:relative;overflow:hidden;font: bold 13px monospace;color:#aaffdf;background:linear-gradient(135deg,#07392e,#10223e);border:1px solid #00df9d;border-radius:10px;padding:18px 7px;cursor:pointer;box-shadow:inset 0 0 15px #00ffab15,0 0 12px #00ffab22;min-height:52px}button:nth-child(3n+2){border-color:#986aff;color:#dfc2ff;background:linear-gradient(135deg,#162b42,#29143f)}button:nth-child(3n){border-color:#00cfff;color:#a5eeff}button:active{transform:scale(.97)}button:focus-visible{outline:2px solid white;outline-offset:2px}.symbol{display:block;font-size:30px;margin-bottom:10px}.tag{display:block;font-size:9px;letter-spacing:2px;margin-top:9px;opacity:.7}.footer{text-align:center;border-top:1px solid #00ffab55;padding-top:20px;margin-top:24px;color:#4dffcc;letter-spacing:2px}.small{font-size:10px;color:#a99bd6;margin-top:12px}.ring{width:170px;height:170px;margin:35px auto;position:relative;display:grid;place-items:center}.ring:before,.ring:after{content:'';position:absolute;border-radius:50%;animation:spin 2s linear infinite}.ring:before{inset:0;border:3px solid transparent;border-top-color:#00ffab;border-bottom-color:#a44aff;box-shadow:0 0 20px #00ffab55}.ring:after{inset:20px;border:2px dashed #487e9e;animation-duration:7s;animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}#percent{font-size:35px;color:white;text-shadow:0 0 15px #00ffab}.track{height:20px;border:1px solid #00ffab;border-radius:30px;padding:3px;margin:20px 0}#bar{height:100%;width:0;border-radius:30px;background:linear-gradient(90deg,#00ff9d,#00cfff,#a53dff);transition:width .2s}.full{width:100%;margin-top:12px}#result{text-align:center;line-height:1.8;margin:20px 0}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#matrix{display:none}}
-</style></head><body><canvas id="matrix" aria-hidden="true"></canvas><div class="container"><main class="panel"><div class="sub">◈ ADVANCED SECURITY SYSTEM ◈</div><h1>MIKEY TOOL</h1><div class="version">CYBER SUITE V4.0</div><section id="home"><div class="status"><span class="dot"></span> INTERFACE ONLINE • DEMO</div><div class="radar" aria-hidden="true"></div><div class="telemetry"><span>SYS / UI READY</span><span>08 MODULES</span><span>DEMO MODE</span></div><div class="grid" id="grid"></div></section><section id="tool" hidden><h2 id="toolName" class="sub"></h2><div class="sub" id="message">MODULE PREVIEW</div><button id="start" class="full" onclick="startScan()">⚡ PREVIEW ANIMATION</button><div id="loading" hidden><div class="ring"><span id="percent">00%</span></div><div class="sub">ACTIVE PROCESS • DEMO</div><div class="track"><div id="bar"></div></div><div id="progress" class="sub">PROCESSING 0%</div></div><div id="result" aria-live="polite"></div><button class="full" onclick="goHome()">⬅ MAIN MENU</button></section><div class="footer">⚡ DEVELOPED BY MIKEY ⚡<div class="small">SECURE • SMART • POWERFUL</div></div></main></div><script>
-const el=id=>document.getElementById(id);let timer;const modules=[['🛡️','URL SCANNER'],['📁','FILE SAFETY'],['🌐','DOMAIN INFO'],['📡','IP INFO'],['📱','NUMBER INFO'],['🔳','QR SCANNER'],['👤','MY PROFILE'],['⚙️','ADMIN PANEL']];modules.forEach(([symbol,name],i)=>{const b=document.createElement('button');b.innerHTML='<span class="symbol">'+symbol+'</span>'+name+'<span class="tag">MODULE 0'+(i+1)+' • DEMO</span>';b.onclick=()=>openTool(name);el('grid').append(b)});function openTool(name){clearInterval(timer);el('home').hidden=true;el('tool').hidden=false;el('toolName').textContent=name;el('loading').hidden=true;el('start').hidden=false;el('message').textContent='MODULE PREVIEW';el('result').textContent='API connection pending.'}function startScan(){clearInterval(timer);el('start').hidden=true;el('loading').hidden=false;el('message').textContent='PREVIEW PROCESSING';el('result').textContent='';let p=0;function update(){el('percent').textContent=p+'%';el('bar').style.width=p+'%';el('progress').textContent='PROCESSING '+p+'%'}update();timer=setInterval(()=>{p=Math.min(100,p+2);update();if(p===100){clearInterval(timer);el('message').textContent='PREVIEW COMPLETE';el('result').textContent='Animation complete. No live scan performed. Secure backend connection pending.';el('start').hidden=false}},80)}function goHome(){clearInterval(timer);el('tool').hidden=true;el('home').hidden=false}
-const canvas=el('matrix'),ctx=canvas.getContext('2d');let drops=[];function resize(){canvas.width=innerWidth;canvas.height=innerHeight;drops=Array.from({length:Math.ceil(canvas.width/16)},()=>Math.random()*canvas.height/16)}resize();addEventListener('resize',resize);if(ctx&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;ctx.fillStyle='rgba(3,12,18,.12)';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.font='14px monospace';drops.forEach((y,i)=>{ctx.fillStyle=i%7===0?'#a46aff':i%5===0?'#00cfff':'#00ff9d';ctx.fillText('01ABCDEF'[Math.floor(Math.random()*8)],i*16,y*16);drops[i]=y*16>canvas.height&&Math.random()>.97?0:y+1})},65);
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKEY CYBER SUITE V5.0</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+min-height:100vh;
+background:#030c12;
+color:#b9faff;
+font-family:monospace;
+background-image:
+linear-gradient(#00ffab0b 1px,transparent 1px),
+linear-gradient(90deg,#00ffab0b 1px,transparent 1px);
+background-size:40px 40px;
+}
+.container{
+max-width:500px;
+margin:auto;
+padding:14px;
+}
+.panel{
+background:linear-gradient(145deg,#041b22,#100d29);
+border:1px solid #00ffab;
+border-radius:16px;
+padding:18px;
+box-shadow:0 0 25px #00ffab33;
+}
+h1{
+text-align:center;
+color:white;
+letter-spacing:4px;
+text-shadow:0 0 18px #00ffab;
+}
+.sub,.version,.status{
+text-align:center;
+letter-spacing:2px;
+font-size:12px;
+line-height:1.8;
+}
+.version{color:#bd8aff}
+.status{color:#00ff9d;margin:20px 0}
+.radar{
+width:110px;
+height:110px;
+margin:24px auto;
+border:1px solid #00ffab;
+border-radius:50%;
+position:relative;
+overflow:hidden;
+background:repeating-radial-gradient(
+circle,transparent 0 16px,#00ffab55 17px 18px);
+}
+.radar:after{
+content:'';
+position:absolute;
+inset:0;
+background:conic-gradient(transparent 65%,#00ffab88);
+animation:spin 3s linear infinite;
+}
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+button{
+font:bold 13px monospace;
+color:#aaffdf;
+background:linear-gradient(135deg,#07392e,#10223e);
+border:1px solid #00df9d;
+border-radius:12px;
+padding:18px 8px;
+cursor:pointer;
+}
+.grid button:nth-child(3n+2){
+border-color:#986aff;
+color:#dfc2ff;
+background:#211937;
+}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5}
+.symbol{
+display:block;
+font-size:30px;
+margin-bottom:10px;
+}
+.tag{
+display:block;
+font-size:10px;
+margin-top:10px;
+opacity:.7;
+}
+.full{
+width:100%;
+margin-top:12px;
+}
+input{
+width:100%;
+padding:15px;
+margin-top:15px;
+border:1px solid #00ffab;
+border-radius:8px;
+background:#06151d;
+color:white;
+font-size:16px;
+}
+#result{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+line-height:1.8;
+padding:15px;
+}
+.footer{
+text-align:center;
+border-top:1px solid #00ffab55;
+padding-top:20px;
+margin-top:24px;
+color:#4dffcc;
+}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){
+*,:before,:after{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<main class="panel">
+
+<div class="sub">◈ ADVANCED SECURITY SYSTEM ◈</div>
+<h1>MIKEY TOOL</h1>
+<div class="version">CYBER SUITE V5.0</div>
+<div class="status" id="status">CONNECTING...</div>
+
+<section id="home">
+<div class="radar"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="tool" hidden>
+<h2 id="title" class="sub"></h2>
+<input id="value" autocomplete="off" hidden>
+<button id="scan" class="full" hidden>
+⚡ CHECK REPORT
+</button>
+<div id="result" aria-live="polite"></div>
+<button class="full" onclick="home()">
+⬅ MAIN MENU
+</button>
+</section>
+
+<div class="footer">
+⚡ DEVELOPED BY MIKEY ⚡
+<p style="font-size:10px">
+SECURE • SMART • POWERFUL
+</p>
+</div>
+
+</main>
+</div>
+
+<script>
+const API="https://mikey-scanner-api.loveboy221300n.workers.dev";
+
+const tg=window.Telegram?.WebApp;
+const el=id=>document.getElementById(id);
+
+let mode="";
+let authenticated=false;
+let generation=0;
+
+tg?.ready();
+tg?.expand();
+
+async function request(path,data={}){
+const res=await fetch(API+path,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+...data,
+initData:tg?.initData||""
+})
+});
+return await res.json();
+}
+
+async function connect(){
+if(!tg?.initData){
+el("status").textContent="OPEN INSIDE TELEGRAM";
+return;
+}
+try{
+const data=await request("/auth");
+authenticated=data.authenticated===true;
+el("status").textContent=authenticated
+?"● AUTHENTICATED • ONLINE"
+:"REOPEN MINI APP";
+}catch{
+el("status").textContent="CONNECTION FAILED";
+}
+}
+
+const modules=[
+["🛡️","URL SCANNER","url"],
+["📁","FILE SAFETY","hash"],
+["🌐","DOMAIN INFO","pending"],
+["📡","IP INFO","pending"],
+["📱","NUMBER INFO","pending"],
+["🔳","QR SCANNER","pending"],
+["👤","MY PROFILE","profile"],
+["⚙️","ADMIN PANEL","pending"]
+];
+
+modules.forEach(([icon,name,type])=>{
+const b=document.createElement("button");
+
+b.innerHTML='<span class="symbol">'+icon+
+'</span>'+name+'<span class="tag">'+
+(type==="pending"?"COMING SOON":"AVAILABLE")+
+'</span>';
+
+b.onclick=()=>openTool(name,type);
+el("grid").appendChild(b);
+});
+
+function openTool(name,type){
+generation++;
+mode=type;
+
+el("home").hidden=true;
+el("tool").hidden=false;
+el("title").textContent=name;
+el("result").textContent="";
+el("value").value="";
+el("scan").disabled=false;
+
+const available=type==="url"||type==="hash";
+
+el("value").hidden=!available;
+el("scan").hidden=!available;
+
+if(type==="url"){
+el("value").placeholder="https://example.com";
+}else if(type==="hash"){
+el("value").placeholder="Enter file hash";
+}else if(type==="profile"){
+const u=tg?.initDataUnsafe?.user;
+
+el("result").textContent=
+authenticated&&u
+?"Telegram display name: "+(u.first_name||"User")
+:"Open inside authenticated Telegram.";
+}else{
+el("result").textContent=
+"COMING SOON - Not connected yet.";
+}
+}
+
+el("scan").onclick=async()=>{
+if(!authenticated){
+el("result").textContent=
+"Reopen Mini App inside Telegram.";
+return;
+}
+
+const value=el("value").value.trim();
+
+if(!value){
+el("result").textContent="Please enter a value.";
+return;
+}
+
+if(mode==="url"){
+try{
+const u=new URL(value);
+if(!["http:","https:"].includes(u.protocol)
+||u.username||u.password)throw Error();
+}catch{
+el("result").textContent="Enter a valid public HTTP/HTTPS URL.";
+return;
+}
+}
+
+if(mode==="hash"&&!/^(?:[a-f0-9]{32}|[a-f0-9]{40}|[a-f0-9]{64})$/i.test(value)){
+el("result").textContent="Enter a valid file hash.";
+return;
+}
+
+const current=++generation;
+el("scan").disabled=true;
+el("result").textContent="Checking existing safety report...";
+
+try{
+const data=await request(
+mode==="url"?"/scan-url":"/scan-hash",
+mode==="url"?{url:value}:{hash:value}
+);
+
+if(current!==generation)return;
+
+if(data.authenticated===false){
+authenticated=false;
+el("status").textContent="SESSION EXPIRED";
+el("result").textContent="Reopen Mini App.";
+}else if(data.stats){
+const s=data.stats;
+
+el("result").textContent=
+"🛡️ MIKEY SAFETY REPORT\n\n"+
+"🔴 Malicious: "+(s.malicious??0)+"\n"+
+"🟠 Suspicious: "+(s.suspicious??0)+"\n"+
+"🟢 Harmless: "+(s.harmless??0)+"\n"+
+"⚪ Undetected: "+(s.undetected??0)+"\n\n"+
+"Source: VirusTotal\n"+
+"A clean report does not guarantee safety.";
+}else{
+el("result").textContent=
+data.message||data.error||"Report unavailable.";
+}
+
+}catch{
+if(current===generation)
+el("result").textContent="Connection failed. Try again.";
+}finally{
+if(current===generation)
+el("scan").disabled=false;
+}
+};
+
+function home(){
+generation++;
+el("tool").hidden=true;
+el("home").hidden=false;
+}
+
+connect();
+</script>
+
+</body>
+</html>
